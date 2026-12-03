@@ -140,6 +140,9 @@ describe('parse()', function () {
 
     expect(document?.json().components.messages.testMessage.payload.required).toEqual([
       'annotated_field_before_unmarked_oneof',
+      'annotated_single_add',
+      'protovalidate_single_add',
+      'protoc_gen_validate_single_add',
       'annotated',
       'protovalidate_required',
       'protoc_gen_validate_required',

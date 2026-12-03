@@ -250,6 +250,10 @@ class Proto2JsonSchema {
       protoValidateIsRequired(field);
   }
 
+  private isOnlyMemberOfARequiredOneOf(field: protobuf.Field): boolean {
+    return field.partOf !== null && this.isOneOfRequired(field.partOf);
+  }
+
   private isOneOfRequired(oneOf: protobuf.OneOf): boolean {
     return this.hasRequiredAnnotation(oneOf.comment) ||
       protoValidateIsOneOfRequired(oneOf) ||
@@ -292,11 +296,12 @@ class Proto2JsonSchema {
       const field = item.fields[fieldName];
 
       if (field.partOf && field.partOf.oneof.length > 1) {
-        // Filter only real oneof. Don't do for false positives optionals (oneof starting with _ and contain only one entry)
+        // A oneof with 2+ members is compiled below. A one-member oneof, proto3 optional's synthetic one included,
+        // is documented as its plain field.
         continue;
       }
 
-      if (this.isRequired(field)) {
+      if (this.isRequired(field) || this.isOnlyMemberOfARequiredOneOf(field)) {
         obj.required?.push(fieldName);
       }
 
@@ -332,7 +337,7 @@ class Proto2JsonSchema {
 
     for (const oneOfItem of item.oneofsArray) {
       if (oneOfItem.fieldsArray.length < 2) {
-        // Filter optionals (oneof starting with _ and contain only one entry)
+        // Already compiled as a plain field above.
         continue;
       }
 

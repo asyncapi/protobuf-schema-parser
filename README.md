@@ -172,7 +172,9 @@ naming the field.
 
 A `oneof` is in the `required` list under its own name if the comment above it carries `@Required`, or
 if it carries the `required` rule of a [validation framework](#supported-validation-frameworks). Together
-with `oneOf` this documents that exactly one variant is set; without it, at most one is.
+with `oneOf` this documents that exactly one variant is set; without it, at most one is. A `oneof` with a
+single member has no `oneOf` property: its field is documented as a plain field, and it is in the
+`required` list under the field's name when the `oneof` is marked.
 
 Recursive messages are supported: when the same message type is encountered twice on the current
 branch, the converter stops descending to avoid an infinite loop.

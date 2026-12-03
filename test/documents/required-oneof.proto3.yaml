@@ -42,6 +42,21 @@ components:
             Replace unmarked_replace = 9;
           }
           optional string explicit_presence = 10;
+          // @Required
+          oneof annotated_single {
+            Add annotated_single_add = 11;
+          }
+          oneof protovalidate_required_single {
+            option (buf.validate.oneof).required = true;
+            Add protovalidate_single_add = 12;
+          }
+          oneof protoc_gen_validate_required_single {
+            option (validate.required) = true;
+            Add protoc_gen_validate_single_add = 13;
+          }
+          oneof unmarked_single {
+            Add unmarked_single_add = 14;
+          }
         }
 
         message Add {

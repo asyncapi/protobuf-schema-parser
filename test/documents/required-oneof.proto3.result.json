@@ -14,6 +14,9 @@
             "type": "object",
             "required": [
               "annotated_field_before_unmarked_oneof",
+              "annotated_single_add",
+              "protovalidate_single_add",
+              "protoc_gen_validate_single_add",
               "annotated",
               "protovalidate_required",
               "protoc_gen_validate_required"
@@ -27,6 +30,50 @@
                 "type": "string",
                 "x-primitive": "string"
               },
+              "annotated_single_add": {
+                "title": "Add",
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "string",
+                    "x-primitive": "string"
+                  }
+                },
+                "x-type": "Add"
+              },
+              "protovalidate_single_add": {
+                "title": "Add",
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "string",
+                    "x-primitive": "string"
+                  }
+                },
+                "x-type": "Add"
+              },
+              "protoc_gen_validate_single_add": {
+                "title": "Add",
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "string",
+                    "x-primitive": "string"
+                  }
+                },
+                "x-type": "Add"
+              },
+              "unmarked_single_add": {
+                "title": "Add",
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "string",
+                    "x-primitive": "string"
+                  }
+                },
+                "x-type": "Add"
+              },
               "annotated": {
                 "oneOf": [
                   {
@@ -36,12 +83,12 @@
                       "value": {
                         "type": "string",
                         "x-primitive": "string",
-                        "x-parser-schema-id": "<anonymous-schema-6>"
+                        "x-parser-schema-id": "<anonymous-schema-14>"
                       }
                     },
                     "x-type": "Add",
                     "x-oneof-item": "annotated_add",
-                    "x-parser-schema-id": "<anonymous-schema-5>"
+                    "x-parser-schema-id": "<anonymous-schema-13>"
                   },
                   {
                     "title": "Replace",
@@ -50,12 +97,12 @@
                       "value": {
                         "type": "string",
                         "x-primitive": "string",
-                        "x-parser-schema-id": "<anonymous-schema-8>"
+                        "x-parser-schema-id": "<anonymous-schema-16>"
                       }
                     },
                     "x-type": "Replace",
                     "x-oneof-item": "annotated_replace",
-                    "x-parser-schema-id": "<anonymous-schema-7>"
+                    "x-parser-schema-id": "<anonymous-schema-15>"
                   }
                 ]
               },
@@ -68,12 +115,12 @@
                       "value": {
                         "type": "string",
                         "x-primitive": "string",
-                        "x-parser-schema-id": "<anonymous-schema-11>"
+                        "x-parser-schema-id": "<anonymous-schema-19>"
                       }
                     },
                     "x-type": "Add",
                     "x-oneof-item": "protovalidate_add",
-                    "x-parser-schema-id": "<anonymous-schema-10>"
+                    "x-parser-schema-id": "<anonymous-schema-18>"
                   },
                   {
                     "title": "Replace",
@@ -82,12 +129,12 @@
                       "value": {
                         "type": "string",
                         "x-primitive": "string",
-                        "x-parser-schema-id": "<anonymous-schema-13>"
+                        "x-parser-schema-id": "<anonymous-schema-21>"
                       }
                     },
                     "x-type": "Replace",
                     "x-oneof-item": "protovalidate_replace",
-                    "x-parser-schema-id": "<anonymous-schema-12>"
+                    "x-parser-schema-id": "<anonymous-schema-20>"
                   }
                 ]
               },
@@ -100,12 +147,12 @@
                       "value": {
                         "type": "string",
                         "x-primitive": "string",
-                        "x-parser-schema-id": "<anonymous-schema-16>"
+                        "x-parser-schema-id": "<anonymous-schema-24>"
                       }
                     },
                     "x-type": "Add",
                     "x-oneof-item": "protoc_gen_validate_add",
-                    "x-parser-schema-id": "<anonymous-schema-15>"
+                    "x-parser-schema-id": "<anonymous-schema-23>"
                   },
                   {
                     "title": "Replace",
@@ -114,12 +161,12 @@
                       "value": {
                         "type": "string",
                         "x-primitive": "string",
-                        "x-parser-schema-id": "<anonymous-schema-18>"
+                        "x-parser-schema-id": "<anonymous-schema-26>"
                       }
                     },
                     "x-type": "Replace",
                     "x-oneof-item": "protoc_gen_validate_replace",
-                    "x-parser-schema-id": "<anonymous-schema-17>"
+                    "x-parser-schema-id": "<anonymous-schema-25>"
                   }
                 ]
               },
@@ -132,12 +179,12 @@
                       "value": {
                         "type": "string",
                         "x-primitive": "string",
-                        "x-parser-schema-id": "<anonymous-schema-21>"
+                        "x-parser-schema-id": "<anonymous-schema-29>"
                       }
                     },
                     "x-type": "Add",
                     "x-oneof-item": "unmarked_add",
-                    "x-parser-schema-id": "<anonymous-schema-20>"
+                    "x-parser-schema-id": "<anonymous-schema-28>"
                   },
                   {
                     "title": "Replace",
@@ -146,12 +193,12 @@
                       "value": {
                         "type": "string",
                         "x-primitive": "string",
-                        "x-parser-schema-id": "<anonymous-schema-23>"
+                        "x-parser-schema-id": "<anonymous-schema-31>"
                       }
                     },
                     "x-type": "Replace",
                     "x-oneof-item": "unmarked_replace",
-                    "x-parser-schema-id": "<anonymous-schema-22>"
+                    "x-parser-schema-id": "<anonymous-schema-30>"
                   }
                 ]
               }
@@ -170,6 +217,9 @@
           "type": "object",
           "required": [
             "annotated_field_before_unmarked_oneof",
+            "annotated_single_add",
+            "protovalidate_single_add",
+            "protoc_gen_validate_single_add",
             "annotated",
             "protovalidate_required",
             "protoc_gen_validate_required"
@@ -183,6 +233,50 @@
               "type": "string",
               "x-primitive": "string"
             },
+            "annotated_single_add": {
+              "title": "Add",
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": "string",
+                  "x-primitive": "string"
+                }
+              },
+              "x-type": "Add"
+            },
+            "protovalidate_single_add": {
+              "title": "Add",
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": "string",
+                  "x-primitive": "string"
+                }
+              },
+              "x-type": "Add"
+            },
+            "protoc_gen_validate_single_add": {
+              "title": "Add",
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": "string",
+                  "x-primitive": "string"
+                }
+              },
+              "x-type": "Add"
+            },
+            "unmarked_single_add": {
+              "title": "Add",
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": "string",
+                  "x-primitive": "string"
+                }
+              },
+              "x-type": "Add"
+            },
             "annotated": {
               "oneOf": [
                 {
@@ -192,12 +286,12 @@
                     "value": {
                       "type": "string",
                       "x-primitive": "string",
-                      "x-parser-schema-id": "<anonymous-schema-6>"
+                      "x-parser-schema-id": "<anonymous-schema-14>"
                     }
                   },
                   "x-type": "Add",
                   "x-oneof-item": "annotated_add",
-                  "x-parser-schema-id": "<anonymous-schema-5>"
+                  "x-parser-schema-id": "<anonymous-schema-13>"
                 },
                 {
                   "title": "Replace",
@@ -206,12 +300,12 @@
                     "value": {
                       "type": "string",
                       "x-primitive": "string",
-                      "x-parser-schema-id": "<anonymous-schema-8>"
+                      "x-parser-schema-id": "<anonymous-schema-16>"
                     }
                   },
                   "x-type": "Replace",
                   "x-oneof-item": "annotated_replace",
-                  "x-parser-schema-id": "<anonymous-schema-7>"
+                  "x-parser-schema-id": "<anonymous-schema-15>"
                 }
               ]
             },
@@ -224,12 +318,12 @@
                     "value": {
                       "type": "string",
                       "x-primitive": "string",
-                      "x-parser-schema-id": "<anonymous-schema-11>"
+                      "x-parser-schema-id": "<anonymous-schema-19>"
                     }
                   },
                   "x-type": "Add",
                   "x-oneof-item": "protovalidate_add",
-                  "x-parser-schema-id": "<anonymous-schema-10>"
+                  "x-parser-schema-id": "<anonymous-schema-18>"
                 },
                 {
                   "title": "Replace",
@@ -238,12 +332,12 @@
                     "value": {
                       "type": "string",
                       "x-primitive": "string",
-                      "x-parser-schema-id": "<anonymous-schema-13>"
+                      "x-parser-schema-id": "<anonymous-schema-21>"
                     }
                   },
                   "x-type": "Replace",
                   "x-oneof-item": "protovalidate_replace",
-                  "x-parser-schema-id": "<anonymous-schema-12>"
+                  "x-parser-schema-id": "<anonymous-schema-20>"
                 }
               ]
             },
@@ -256,12 +350,12 @@
                     "value": {
                       "type": "string",
                       "x-primitive": "string",
-                      "x-parser-schema-id": "<anonymous-schema-16>"
+                      "x-parser-schema-id": "<anonymous-schema-24>"
                     }
                   },
                   "x-type": "Add",
                   "x-oneof-item": "protoc_gen_validate_add",
-                  "x-parser-schema-id": "<anonymous-schema-15>"
+                  "x-parser-schema-id": "<anonymous-schema-23>"
                 },
                 {
                   "title": "Replace",
@@ -270,12 +364,12 @@
                     "value": {
                       "type": "string",
                       "x-primitive": "string",
-                      "x-parser-schema-id": "<anonymous-schema-18>"
+                      "x-parser-schema-id": "<anonymous-schema-26>"
                     }
                   },
                   "x-type": "Replace",
                   "x-oneof-item": "protoc_gen_validate_replace",
-                  "x-parser-schema-id": "<anonymous-schema-17>"
+                  "x-parser-schema-id": "<anonymous-schema-25>"
                 }
               ]
             },
@@ -288,12 +382,12 @@
                     "value": {
                       "type": "string",
                       "x-primitive": "string",
-                      "x-parser-schema-id": "<anonymous-schema-21>"
+                      "x-parser-schema-id": "<anonymous-schema-29>"
                     }
                   },
                   "x-type": "Add",
                   "x-oneof-item": "unmarked_add",
-                  "x-parser-schema-id": "<anonymous-schema-20>"
+                  "x-parser-schema-id": "<anonymous-schema-28>"
                 },
                 {
                   "title": "Replace",
@@ -302,12 +396,12 @@
                     "value": {
                       "type": "string",
                       "x-primitive": "string",
-                      "x-parser-schema-id": "<anonymous-schema-23>"
+                      "x-parser-schema-id": "<anonymous-schema-31>"
                     }
                   },
                   "x-type": "Replace",
                   "x-oneof-item": "unmarked_replace",
-                  "x-parser-schema-id": "<anonymous-schema-22>"
+                  "x-parser-schema-id": "<anonymous-schema-30>"
                 }
               ]
             }
