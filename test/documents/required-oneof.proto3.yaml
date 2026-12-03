@@ -1,0 +1,53 @@
+asyncapi: 2.0.0
+info:
+  title: Which proto3 oneofs end up in the required list
+  version: '1.0.0'
+channels:
+  mychannel:
+    publish:
+      message:
+        $ref: '#/components/messages/testMessage'
+
+components:
+  messages:
+    testMessage:
+      schemaFormat: 'application/vnd.google.protobuf;version=3'
+      payload: |
+        syntax = "proto3";
+
+        import "buf/validate/validate.proto";
+        import "validate/validate.proto";
+
+        message Operation {
+          // Exactly one way to place the item.
+          // @Required
+          oneof annotated {
+            Add annotated_add = 1;
+            Replace annotated_replace = 2;
+          }
+          oneof protovalidate_required {
+            option (buf.validate.oneof).required = true;
+            Add protovalidate_add = 3;
+            Replace protovalidate_replace = 4;
+          }
+          oneof protoc_gen_validate_required {
+            option (validate.required) = true;
+            Add protoc_gen_validate_add = 5;
+            Replace protoc_gen_validate_replace = 6;
+          }
+          // @Required
+          string annotated_field_before_unmarked_oneof = 7;
+          oneof unmarked {
+            Add unmarked_add = 8;
+            Replace unmarked_replace = 9;
+          }
+          optional string explicit_presence = 10;
+        }
+
+        message Add {
+          string value = 1;
+        }
+
+        message Replace {
+          string value = 1;
+        }

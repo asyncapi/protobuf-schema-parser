@@ -5,8 +5,16 @@ import {Path} from './pathUtils';
 import type {v3} from '@asyncapi/parser/esm/spec-types';
 import {PrimitiveTypes} from './primitive-types';
 import {AsyncAPISchemaDefinition} from '@asyncapi/parser/esm/spec-types/v3';
-import {isRequired as protocGenValidateIsRequired, visit as protocGenValidateVisit} from './protoc-gen-validate';
-import {isRequired as protoValidateIsRequired, visit as protoValidateVisit} from './protovalidate';
+import {
+  isOneOfRequired as protocGenValidateIsOneOfRequired,
+  isRequired as protocGenValidateIsRequired,
+  visit as protocGenValidateVisit
+} from './protoc-gen-validate';
+import {
+  isOneOfRequired as protoValidateIsOneOfRequired,
+  isRequired as protoValidateIsRequired,
+  visit as protoValidateVisit
+} from './protovalidate';
 
 const ROOT_FILENAME = 'root';
 const COMMENT_ROOT_NODE = '@RootNode';
@@ -242,6 +250,12 @@ class Proto2JsonSchema {
       protoValidateIsRequired(field);
   }
 
+  private isOneOfRequired(oneOf: protobuf.OneOf): boolean {
+    return this.hasRequiredAnnotation(oneOf.comment) ||
+      protoValidateIsOneOfRequired(oneOf) ||
+      protocGenValidateIsOneOfRequired(oneOf);
+  }
+
   private hasRequiredAnnotation(comment: string | null): boolean {
     return comment !== null && (/@Required\b/i).test(comment);
   }
@@ -328,6 +342,10 @@ class Proto2JsonSchema {
         };
       }
       const oneOf = (properties[oneOfItem.name] as any)['oneOf'] as any[];
+
+      if (this.isOneOfRequired(oneOfItem)) {
+        obj.required?.push(oneOfItem.name);
+      }
 
       for (const fieldName of oneOfItem.oneof) {
         const field = this.compileField(item.fields[fieldName], item, stack.slice());

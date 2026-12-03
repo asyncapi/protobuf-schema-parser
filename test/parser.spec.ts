@@ -135,6 +135,17 @@ describe('parse()', function () {
     ]);
   });
 
+  it('a oneof should be required only when annotated or required by a validation rule', async function () {
+    const document = await parseAndCompareWithResult('required-oneof.proto3.yaml', 'required-oneof.proto3.result.json');
+
+    expect(document?.json().components.messages.testMessage.payload.required).toEqual([
+      'annotated_field_before_unmarked_oneof',
+      'annotated',
+      'protovalidate_required',
+      'protoc_gen_validate_required',
+    ]);
+  });
+
   it.each([
     ['required.proto3.yaml', 'proto2_label, proto2_label_split_over_two_lines'],
     ['required-label-on-map.proto3.yaml', 'proto2_label_on_map'],

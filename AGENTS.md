@@ -107,7 +107,9 @@ walks the tree. Core rules:
   variant carries `x-oneof-item` = originating field name. Single-member synthetic `oneof`s (proto3
   `optional`, names starting with `_`) are filtered out.
 - **Required membership**: `@Required`, proto2 `required`, or the validation frameworks' `required`
-  rule, nothing else. A proto3 field is never required by itself, `optional` or not.
+  rule, nothing else. A proto3 field is never required by itself, `optional` or not. A `oneof` is
+  required under its own name when its comment carries `@Required` or it carries
+  `(buf.validate.oneof).required` or `(validate.required)`.
 - **Recursion guard**: if a message type appears twice on the current stack branch, stop descending.
 - **Comments** become `description` after `@`-annotations are stripped. Field annotations
   (`@Min`/`@Max`/`@Pattern`/`@ExclusiveMinimum`/`@ExclusiveMaximum`/`@MultipleOf`/`@MinLength`/

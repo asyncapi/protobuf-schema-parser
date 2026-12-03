@@ -1,8 +1,9 @@
 /* eslint-disable sonarjs/cognitive-complexity */
 import {AsyncAPISchemaDefinition} from '@asyncapi/parser/esm/spec-types/v3';
-import {Field} from 'protobufjs';
+import {Field, OneOf, ReflectionObject} from 'protobufjs';
 
 const OPTION_PREFIX = '(buf.validate.field)';
+const ONEOF_OPTION_PREFIX = '(buf.validate.oneof)';
 
 type HashMap = { [k: string]: any };
 
@@ -18,8 +19,12 @@ export function isRequired(field: Field): boolean {
   return findRootOption(field, OPTION_PREFIX)?.required === true;
 }
 
-export function findRootOption(field: Field, optionPrefix: string): null | HashMap {
-  const parsedOptions = field.parsedOptions as any;
+export function isOneOfRequired(oneOf: OneOf): boolean {
+  return findRootOption(oneOf, ONEOF_OPTION_PREFIX)?.required === true;
+}
+
+export function findRootOption(reflectionObject: ReflectionObject, optionPrefix: string): null | HashMap {
+  const parsedOptions = reflectionObject.parsedOptions as any;
   if (parsedOptions && parsedOptions[optionPrefix]) {
     return parsedOptions[optionPrefix];
   } else if (parsedOptions && Array.isArray(parsedOptions)) {
