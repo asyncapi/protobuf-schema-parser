@@ -5,8 +5,16 @@ import {Path} from './pathUtils';
 import type {v3} from '@asyncapi/parser/esm/spec-types';
 import {PrimitiveTypes} from './primitive-types';
 import {AsyncAPISchemaDefinition} from '@asyncapi/parser/esm/spec-types/v3';
-import {isRequired as protocGenValidateIsRequired, visit as protocGenValidateVisit} from './protoc-gen-validate';
-import {isRequired as protoValidateIsRequired, visit as protoValidateVisit} from './protovalidate';
+import {
+  isOneOfRequired as protocGenValidateIsOneOfRequired,
+  isRequired as protocGenValidateIsRequired,
+  visit as protocGenValidateVisit
+} from './protoc-gen-validate';
+import {
+  isOneOfRequired as protoValidateIsOneOfRequired,
+  isRequired as protoValidateIsRequired,
+  visit as protoValidateVisit
+} from './protovalidate';
 
 const ROOT_FILENAME = 'root';
 const COMMENT_ROOT_NODE = '@RootNode';
@@ -242,6 +250,16 @@ class Proto2JsonSchema {
       protoValidateIsRequired(field);
   }
 
+  private isOnlyMemberOfARequiredOneOf(field: protobuf.Field): boolean {
+    return field.partOf !== null && this.isOneOfRequired(field.partOf);
+  }
+
+  private isOneOfRequired(oneOf: protobuf.OneOf): boolean {
+    return this.hasRequiredAnnotation(oneOf.comment) ||
+      protoValidateIsOneOfRequired(oneOf) ||
+      protocGenValidateIsOneOfRequired(oneOf);
+  }
+
   private hasRequiredAnnotation(comment: string | null): boolean {
     return comment !== null && (/@Required\b/i).test(comment);
   }
@@ -278,11 +296,12 @@ class Proto2JsonSchema {
       const field = item.fields[fieldName];
 
       if (field.partOf && field.partOf.oneof.length > 1) {
-        // Filter only real oneof. Don't do for false positives optionals (oneof starting with _ and contain only one entry)
+        // A oneof with 2+ members is compiled below. A one-member oneof, proto3 optional's synthetic one included,
+        // is documented as its plain field.
         continue;
       }
 
-      if (this.isRequired(field)) {
+      if (this.isRequired(field) || this.isOnlyMemberOfARequiredOneOf(field)) {
         obj.required?.push(fieldName);
       }
 
@@ -318,7 +337,7 @@ class Proto2JsonSchema {
 
     for (const oneOfItem of item.oneofsArray) {
       if (oneOfItem.fieldsArray.length < 2) {
-        // Filter optionals (oneof starting with _ and contain only one entry)
+        // Already compiled as a plain field above.
         continue;
       }
 
@@ -328,6 +347,10 @@ class Proto2JsonSchema {
         };
       }
       const oneOf = (properties[oneOfItem.name] as any)['oneOf'] as any[];
+
+      if (this.isOneOfRequired(oneOfItem)) {
+        obj.required?.push(oneOfItem.name);
+      }
 
       for (const fieldName of oneOfItem.oneof) {
         const field = this.compileField(item.fields[fieldName], item, stack.slice());

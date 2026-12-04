@@ -355,7 +355,7 @@
                     "type": "string",
                     "format": "bytes",
                     "x-primitive": "bytes",
-                    "const": "f09028bc",
+                    "const": "\u00f0\u0090(\u00bc",
                     "description": "x must be set to \"\\xf0\\x90\\x28\\xbc\""
                   },
                   "bc": {
@@ -385,21 +385,21 @@
                     "type": "string",
                     "format": "bytes",
                     "x-primitive": "bytes",
-                    "pattern": "^[00-7F]+$",
+                    "pattern": "^[\u0000-\u007f]+$",
                     "description": "x must be a non-empty, ASCII byte sequence"
                   },
                   "bg": {
                     "type": "string",
                     "format": "bytes",
                     "x-primitive": "bytes",
-                    "pattern": "^99.*",
+                    "pattern": "^\u0099.*",
                     "description": "x must begin with \"\\x99\""
                   },
                   "bh": {
                     "type": "string",
                     "format": "bytes",
                     "x-primitive": "bytes",
-                    "pattern": ".*buz7a$",
+                    "pattern": ".*buzz$",
                     "description": "x must end with \"buz\\x7a\""
                   },
                   "bi": {
@@ -1302,7 +1302,7 @@
                   "type": "string",
                   "format": "bytes",
                   "x-primitive": "bytes",
-                  "const": "f09028bc",
+                  "const": "\u00f0\u0090(\u00bc",
                   "description": "x must be set to \"\\xf0\\x90\\x28\\xbc\""
                 },
                 "bc": {
@@ -1332,21 +1332,21 @@
                   "type": "string",
                   "format": "bytes",
                   "x-primitive": "bytes",
-                  "pattern": "^[00-7F]+$",
+                  "pattern": "^[\u0000-\u007f]+$",
                   "description": "x must be a non-empty, ASCII byte sequence"
                 },
                 "bg": {
                   "type": "string",
                   "format": "bytes",
                   "x-primitive": "bytes",
-                  "pattern": "^99.*",
+                  "pattern": "^\u0099.*",
                   "description": "x must begin with \"\\x99\""
                 },
                 "bh": {
                   "type": "string",
                   "format": "bytes",
                   "x-primitive": "bytes",
-                  "pattern": ".*buz7a$",
+                  "pattern": ".*buzz$",
                   "description": "x must end with \"buz\\x7a\""
                 },
                 "bi": {
