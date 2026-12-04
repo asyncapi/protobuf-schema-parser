@@ -33,8 +33,8 @@ src/
   primitive-types.ts       Scalar Protobuf -> JSON Schema type/format map
   google-types.ts          Bundled google/type/*.proto definitions
   pathUtils.ts             Import path resolution helpers
-  protoc-gen-validate.ts   (validate.rules) option mapping
-  protovalidate.ts         (buf.validate.field) option mapping + shared validator logic
+  protoc-gen-validate.ts   (validate.rules) and (validate.required) option mapping
+  protovalidate.ts         (buf.validate.field) and (buf.validate.oneof) option mapping + shared validator logic
 test/
   parser.spec.ts           Test suite
   documents/*.yaml         AsyncAPI input fixtures
@@ -104,10 +104,13 @@ walks the tree. Core rules:
 - **`repeated` field** -> `{ type: 'array', items: <field schema> }`. Supports `@MinItems`/`@MaxItems`
   and validator-framework `min_items`/`max_items`/`unique`/`items`.
 - **`oneof` with 2+ members** -> a property named after the `oneof` holding `{ oneOf: [...] }`; each
-  variant carries `x-oneof-item` = originating field name. Single-member synthetic `oneof`s (proto3
-  `optional`, names starting with `_`) are filtered out.
+  variant carries `x-oneof-item` = originating field name. A `oneof` with one member, proto3
+  `optional`'s synthetic `_` one included, gets no such property: its field is compiled as a plain field.
 - **Required membership**: `@Required`, proto2 `required`, or the validation frameworks' `required`
-  rule, nothing else. A proto3 field is never required by itself, `optional` or not.
+  rule, nothing else. A proto3 field is never required by itself, `optional` or not. A `oneof` is
+  required under its own name when its comment carries `@Required` or it carries
+  `(buf.validate.oneof).required` or `(validate.required)`; a marked one-member `oneof` makes its
+  field required instead.
 - **Recursion guard**: if a message type appears twice on the current stack branch, stop descending.
 - **Comments** become `description` after `@`-annotations are stripped. Field annotations
   (`@Min`/`@Max`/`@Pattern`/`@ExclusiveMinimum`/`@ExclusiveMaximum`/`@MultipleOf`/`@MinLength`/
@@ -115,8 +118,9 @@ walks the tree. Core rules:
   JSON Schema keywords.
 - **Head `@Option`** annotations configure the converter (currently only
   `primitiveTypesWithLimits`).
-- **Validation frameworks**: `(validate.rules)` (protoc-gen-validate, `src/protoc-gen-validate.ts`)
-  and `(buf.validate.field)` (protovalidate, `src/protovalidate.ts`) are translated to JSON Schema
+- **Validation frameworks**: `(validate.rules)` and `(validate.required)` (protoc-gen-validate,
+  `src/protoc-gen-validate.ts`) and `(buf.validate.field)` and `(buf.validate.oneof)` (protovalidate,
+  `src/protovalidate.ts`) are translated to JSON Schema
   validators (`const`, `lt`/`lte`/`gt`/`gte` -> exclusive/inclusive `minimum`/`maximum`,
   `in`/`not_in` -> `oneOf`/`not`, string length/pattern/format rules, `required` -> parent's `required`).
 

@@ -1,0 +1,413 @@
+{
+  "asyncapi": "2.0.0",
+  "info": {
+    "title": "Which proto3 oneofs end up in the required list",
+    "version": "1.0.0"
+  },
+  "channels": {
+    "mychannel": {
+      "publish": {
+        "message": {
+          "schemaFormat": "application/vnd.google.protobuf;version=3",
+          "payload": {
+            "title": "Operation",
+            "type": "object",
+            "required": [
+              "annotated_field_before_unmarked_oneof",
+              "annotated_single_add",
+              "protovalidate_single_add",
+              "protoc_gen_validate_single_add",
+              "annotated",
+              "protovalidate_required",
+              "protoc_gen_validate_required"
+            ],
+            "properties": {
+              "annotated_field_before_unmarked_oneof": {
+                "type": "string",
+                "x-primitive": "string"
+              },
+              "explicit_presence": {
+                "type": "string",
+                "x-primitive": "string"
+              },
+              "annotated_single_add": {
+                "title": "Add",
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "string",
+                    "x-primitive": "string"
+                  }
+                },
+                "x-type": "Add"
+              },
+              "protovalidate_single_add": {
+                "title": "Add",
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "string",
+                    "x-primitive": "string"
+                  }
+                },
+                "x-type": "Add"
+              },
+              "protoc_gen_validate_single_add": {
+                "title": "Add",
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "string",
+                    "x-primitive": "string"
+                  }
+                },
+                "x-type": "Add"
+              },
+              "unmarked_single_add": {
+                "title": "Add",
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "string",
+                    "x-primitive": "string"
+                  }
+                },
+                "x-type": "Add"
+              },
+              "annotated": {
+                "oneOf": [
+                  {
+                    "title": "Add",
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "type": "string",
+                        "x-primitive": "string",
+                        "x-parser-schema-id": "<anonymous-schema-14>"
+                      }
+                    },
+                    "x-type": "Add",
+                    "x-oneof-item": "annotated_add",
+                    "x-parser-schema-id": "<anonymous-schema-13>"
+                  },
+                  {
+                    "title": "Replace",
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "type": "string",
+                        "x-primitive": "string",
+                        "x-parser-schema-id": "<anonymous-schema-16>"
+                      }
+                    },
+                    "x-type": "Replace",
+                    "x-oneof-item": "annotated_replace",
+                    "x-parser-schema-id": "<anonymous-schema-15>"
+                  }
+                ]
+              },
+              "protovalidate_required": {
+                "oneOf": [
+                  {
+                    "title": "Add",
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "type": "string",
+                        "x-primitive": "string",
+                        "x-parser-schema-id": "<anonymous-schema-19>"
+                      }
+                    },
+                    "x-type": "Add",
+                    "x-oneof-item": "protovalidate_add",
+                    "x-parser-schema-id": "<anonymous-schema-18>"
+                  },
+                  {
+                    "title": "Replace",
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "type": "string",
+                        "x-primitive": "string",
+                        "x-parser-schema-id": "<anonymous-schema-21>"
+                      }
+                    },
+                    "x-type": "Replace",
+                    "x-oneof-item": "protovalidate_replace",
+                    "x-parser-schema-id": "<anonymous-schema-20>"
+                  }
+                ]
+              },
+              "protoc_gen_validate_required": {
+                "oneOf": [
+                  {
+                    "title": "Add",
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "type": "string",
+                        "x-primitive": "string",
+                        "x-parser-schema-id": "<anonymous-schema-24>"
+                      }
+                    },
+                    "x-type": "Add",
+                    "x-oneof-item": "protoc_gen_validate_add",
+                    "x-parser-schema-id": "<anonymous-schema-23>"
+                  },
+                  {
+                    "title": "Replace",
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "type": "string",
+                        "x-primitive": "string",
+                        "x-parser-schema-id": "<anonymous-schema-26>"
+                      }
+                    },
+                    "x-type": "Replace",
+                    "x-oneof-item": "protoc_gen_validate_replace",
+                    "x-parser-schema-id": "<anonymous-schema-25>"
+                  }
+                ]
+              },
+              "unmarked": {
+                "oneOf": [
+                  {
+                    "title": "Add",
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "type": "string",
+                        "x-primitive": "string",
+                        "x-parser-schema-id": "<anonymous-schema-29>"
+                      }
+                    },
+                    "x-type": "Add",
+                    "x-oneof-item": "unmarked_add",
+                    "x-parser-schema-id": "<anonymous-schema-28>"
+                  },
+                  {
+                    "title": "Replace",
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "type": "string",
+                        "x-primitive": "string",
+                        "x-parser-schema-id": "<anonymous-schema-31>"
+                      }
+                    },
+                    "x-type": "Replace",
+                    "x-oneof-item": "unmarked_replace",
+                    "x-parser-schema-id": "<anonymous-schema-30>"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "messages": {
+      "testMessage": {
+        "schemaFormat": "application/vnd.google.protobuf;version=3",
+        "payload": {
+          "title": "Operation",
+          "type": "object",
+          "required": [
+            "annotated_field_before_unmarked_oneof",
+            "annotated_single_add",
+            "protovalidate_single_add",
+            "protoc_gen_validate_single_add",
+            "annotated",
+            "protovalidate_required",
+            "protoc_gen_validate_required"
+          ],
+          "properties": {
+            "annotated_field_before_unmarked_oneof": {
+              "type": "string",
+              "x-primitive": "string"
+            },
+            "explicit_presence": {
+              "type": "string",
+              "x-primitive": "string"
+            },
+            "annotated_single_add": {
+              "title": "Add",
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": "string",
+                  "x-primitive": "string"
+                }
+              },
+              "x-type": "Add"
+            },
+            "protovalidate_single_add": {
+              "title": "Add",
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": "string",
+                  "x-primitive": "string"
+                }
+              },
+              "x-type": "Add"
+            },
+            "protoc_gen_validate_single_add": {
+              "title": "Add",
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": "string",
+                  "x-primitive": "string"
+                }
+              },
+              "x-type": "Add"
+            },
+            "unmarked_single_add": {
+              "title": "Add",
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": "string",
+                  "x-primitive": "string"
+                }
+              },
+              "x-type": "Add"
+            },
+            "annotated": {
+              "oneOf": [
+                {
+                  "title": "Add",
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "string",
+                      "x-primitive": "string",
+                      "x-parser-schema-id": "<anonymous-schema-14>"
+                    }
+                  },
+                  "x-type": "Add",
+                  "x-oneof-item": "annotated_add",
+                  "x-parser-schema-id": "<anonymous-schema-13>"
+                },
+                {
+                  "title": "Replace",
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "string",
+                      "x-primitive": "string",
+                      "x-parser-schema-id": "<anonymous-schema-16>"
+                    }
+                  },
+                  "x-type": "Replace",
+                  "x-oneof-item": "annotated_replace",
+                  "x-parser-schema-id": "<anonymous-schema-15>"
+                }
+              ]
+            },
+            "protovalidate_required": {
+              "oneOf": [
+                {
+                  "title": "Add",
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "string",
+                      "x-primitive": "string",
+                      "x-parser-schema-id": "<anonymous-schema-19>"
+                    }
+                  },
+                  "x-type": "Add",
+                  "x-oneof-item": "protovalidate_add",
+                  "x-parser-schema-id": "<anonymous-schema-18>"
+                },
+                {
+                  "title": "Replace",
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "string",
+                      "x-primitive": "string",
+                      "x-parser-schema-id": "<anonymous-schema-21>"
+                    }
+                  },
+                  "x-type": "Replace",
+                  "x-oneof-item": "protovalidate_replace",
+                  "x-parser-schema-id": "<anonymous-schema-20>"
+                }
+              ]
+            },
+            "protoc_gen_validate_required": {
+              "oneOf": [
+                {
+                  "title": "Add",
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "string",
+                      "x-primitive": "string",
+                      "x-parser-schema-id": "<anonymous-schema-24>"
+                    }
+                  },
+                  "x-type": "Add",
+                  "x-oneof-item": "protoc_gen_validate_add",
+                  "x-parser-schema-id": "<anonymous-schema-23>"
+                },
+                {
+                  "title": "Replace",
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "string",
+                      "x-primitive": "string",
+                      "x-parser-schema-id": "<anonymous-schema-26>"
+                    }
+                  },
+                  "x-type": "Replace",
+                  "x-oneof-item": "protoc_gen_validate_replace",
+                  "x-parser-schema-id": "<anonymous-schema-25>"
+                }
+              ]
+            },
+            "unmarked": {
+              "oneOf": [
+                {
+                  "title": "Add",
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "string",
+                      "x-primitive": "string",
+                      "x-parser-schema-id": "<anonymous-schema-29>"
+                    }
+                  },
+                  "x-type": "Add",
+                  "x-oneof-item": "unmarked_add",
+                  "x-parser-schema-id": "<anonymous-schema-28>"
+                },
+                {
+                  "title": "Replace",
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "string",
+                      "x-primitive": "string",
+                      "x-parser-schema-id": "<anonymous-schema-31>"
+                    }
+                  },
+                  "x-type": "Replace",
+                  "x-oneof-item": "unmarked_replace",
+                  "x-parser-schema-id": "<anonymous-schema-30>"
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

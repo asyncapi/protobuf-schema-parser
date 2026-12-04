@@ -170,6 +170,12 @@ field without explicit presence is omitted from the wire and from ProtoJSON when
 value. A `required` label in a proto3 file is not valid proto3; the parser ignores it and logs a warning
 naming the field.
 
+A `oneof` is in the `required` list under its own name if the comment above it carries `@Required`, or
+if it carries the `required` rule of a [validation framework](#supported-validation-frameworks). Together
+with `oneOf` this documents that exactly one variant is set; without it, at most one is. A `oneof` with a
+single member has no `oneOf` property: its field is documented as a plain field, and it is in the
+`required` list under the field's name when the `oneof` is marked.
+
 Recursive messages are supported: when the same message type is encountered twice on the current
 branch, the converter stops descending to avoid an infinite loop.
 
@@ -229,7 +235,7 @@ message Point {
 | @MinItems | JSON Schema [array validator](https://json-schema.org/understanding-json-schema/reference/array#length) |
 | @MaxItems | JSON Schema [array validator](https://json-schema.org/understanding-json-schema/reference/array#length) |
 | @Default | JSON Schema [default value](https://json-schema.org/understanding-json-schema/reference/annotations) |
-| @Required | Adds the field to the JSON Schema `required` list. In proto3, this and the `required` rule of a [validation framework](#supported-validation-frameworks) are the only ways to mark a field as required. |
+| @Required | Adds the field, or the `oneof` it is written above, to the JSON Schema `required` list. In proto3, this and the `required` rule of a [validation framework](#supported-validation-frameworks) are the only ways to mark a field or a `oneof` as required. |
 
 ### Per message annotation
 
@@ -273,7 +279,8 @@ parsing.
 
 The `required` rule of either framework adds the field to the JSON Schema `required` list:
 `(buf.validate.field).required = true`, or `(validate.rules).<type>.required = true` for the types
-`message`, `duration`, `timestamp` and `any`.
+`message`, `duration`, `timestamp` and `any`. On a `oneof`, the rule is the option
+`option (buf.validate.oneof).required = true;` or `option (validate.required) = true;`.
 
 ## Development
 
